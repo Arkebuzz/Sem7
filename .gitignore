@@ -1,5 +1,8 @@
 Файлы/
 
+.ipynb_checkpoints/
+.idea/
+
 .vs/
 x64/
 bin/
