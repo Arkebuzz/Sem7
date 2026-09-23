@@ -94,7 +94,7 @@ namespace Lab1 {
     }
 
     public class DB {
-        public const int MAX_LENGTH = 256 / 2;
+        public const int MAX_LENGTH = 255 / 2;
 
         public string fileName;
         FileStream f;
@@ -194,6 +194,7 @@ namespace Lab1 {
                 );
                 f.WriteByte(userParams);
             }
+            f.SetLength(f.Position);
             f.Flush();
 
             isChanged = false;
