@@ -23,9 +23,8 @@ namespace Lab1 {
         }
 
         private void BtnLogin_Click(object sender, EventArgs e) {
-            User user = new User(InpLogin.Text, InpPassword.Text, false, false);
             int userID;
-            int res = db.FindUser(user, out userID);
+            int res = db.FindUser(InpLogin.Text, InpPassword.Text, out userID);
 
             if (res > 0) {
                 Hide();

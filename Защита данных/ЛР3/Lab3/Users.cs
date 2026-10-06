@@ -6,60 +6,67 @@ using System.Text;
 using System.Windows.Forms;
 
 namespace Lab1 {
+    public class Crypto {
+        private readonly byte a;
+        private readonly byte c;
+        private readonly byte g0;
+
+        public Crypto(byte a = 5, byte c = 3, byte g0 = 1) {
+            this.a = a;
+            this.c = c;
+            this.g0 = g0;
+        }
+
+        public string Decrypto(byte[] crypto) {
+            byte gamma = g0;
+            string text = "";
+
+            for (int i = 0; i < crypto.Length; i += 2) {
+                byte low = crypto[i];
+                low = (byte)(low ^ gamma);
+                gamma = (byte)(a * gamma + c);
+
+                byte upp = crypto[i + 1];
+                upp = (byte)(upp ^ gamma);
+                gamma = (byte)(a * gamma + c);
+
+                text += (char)((upp << 8) + low);
+            }
+            return text;
+        }
+
+        public byte[] Encrypto(string text) {
+            byte gamma = g0;
+            byte[] crypto = new byte[2 * text.Length];
+
+            for (int i = 0; i < text.Length; i++) {
+                byte low = (byte)text[i];
+                crypto[2 * i] = (byte)(low ^ gamma);
+                gamma = (byte)(a * gamma + c);
+
+                byte upp = (byte)(text[i] >> 8);
+                crypto[2 * i + 1] = (byte)(upp ^ gamma);
+                gamma = (byte)(a * gamma + c);
+            }
+            return crypto;
+        }
+    }
+
     public class User {
+        private Crypto crpt = new Crypto();
+
         public string Name { get; set; }
         public bool PassNeedChange { get; set; }
         public bool Blocked { get; set; }
         public bool PassRestrictions { get; set; }
-
         [Browsable(false)] public byte[] PasswordCrypto;
-        [Browsable(false)] public string Password {
-            get {
-                byte gamma = 1;
-                const byte a = 5;
-                const byte c = 3;
-
-                string pass = "";
-
-                for (int i = 0; i < PasswordCrypto.Length; i += 2) {
-                    byte low = PasswordCrypto[i];
-                    low = (byte)(low ^ gamma);
-                    gamma = (byte)(a * gamma + c);
-
-                    byte upp = PasswordCrypto[i + 1];
-                    upp = (byte)(upp ^ gamma);
-                    gamma = (byte)(a * gamma + c);
-
-                    pass += (char)((upp << 8) + low);
-                }
-                return pass;
-            } 
-            
-            set {
-                byte gamma = 1;
-                const byte a = 5;
-                const byte c = 3;
-                
-                PasswordCrypto = new byte[2 * value.Length];
-
-                for (int i = 0; i < value.Length; i++) {
-                    byte low = (byte)value[i];
-                    PasswordCrypto[2 * i] = (byte)(low ^ gamma);
-                    gamma = (byte)(a * gamma + c);
-
-                    byte upp = (byte)(value[i] >> 8);
-                    PasswordCrypto[2 * i + 1] = (byte)(upp ^ gamma);
-                    gamma = (byte)(a * gamma + c);
-                }
-            } 
-        }
 
         public User(string name, string pass, bool block, bool passRestrict) {
             Name = name.Trim().ToLower();
-            Password = pass;
+            PasswordCrypto = crpt.Encrypto(pass);
             Blocked = block;
             PassRestrictions = passRestrict;
-            PassNeedChange = pass.Equals("");
+            PassNeedChange = pass == "";
         }
 
         public User(byte[] name, byte[] pass, bool block, bool passRestrict) { 
@@ -67,7 +74,11 @@ namespace Lab1 {
             PasswordCrypto = pass;
             Blocked = block;
             PassRestrictions = passRestrict;
-            PassNeedChange = Password.Equals("");
+            PassNeedChange = IsPasswordEmpty();
+        }
+
+        public bool IsPasswordEmpty() {
+            return PasswordCrypto.Length == 0;
         }
 
         public static bool IsPasswordCorrect(string password) {
@@ -89,7 +100,7 @@ namespace Lab1 {
 
         public bool IsPasswordCorrect() {
             if (!PassRestrictions || PassNeedChange) return true;
-            return IsPasswordCorrect(Password);
+            return IsPasswordCorrect(crpt.Decrypto(PasswordCrypto));
         }
     }
 
@@ -98,6 +109,8 @@ namespace Lab1 {
 
         public string fileName;
         FileStream f;
+
+        private Crypto crpt = new Crypto();
 
         public bool isChanged;
         public List<User> users;
@@ -109,10 +122,7 @@ namespace Lab1 {
 
             if (!File.Exists(fileName)) {
                 f = new FileStream(fileName, FileMode.Create, FileAccess.ReadWrite);
-                
-                User admin = new User("admin", "", false, true);
-                AddUser(admin);
-                
+                AddUser("admin", "", false, true);
                 SaveDB();
             } else {
                 f = new FileStream(fileName, FileMode.Open, FileAccess.ReadWrite);
@@ -120,34 +130,25 @@ namespace Lab1 {
             }
         }
 
-        public const int USER_CORRECT = 100;
         public const int USER_NAME_LENGTH = -100;
-        public const int USER_PASS_LENGTH = -101;
-        public const int USER_PASS_RESTRICT = -102;
-        public int IsUserCorrect(User user) {
-            if (user.Name.Length > MAX_LENGTH || user.Name.Length == 0) return USER_NAME_LENGTH;
-            if (user.Password.Length > MAX_LENGTH)                      return USER_PASS_LENGTH;
-            if (!user.IsPasswordCorrect())                              return USER_PASS_RESTRICT;
-            return USER_CORRECT;
-        }
-
+        public const int USER_NAME_UNIQUE = -101;
+        public const int USER_PASS_LENGTH = -102;
+        public const int USER_PASS_RESTRICT = -103;
         public const int USER_SAVE = 200;
-        public const int USER_NAME_UNIQUE = -200;
-        public int AddUser(User user) {
+        public int AddUser(string name, string pass, bool block, bool restr) {
             if (users.Count == Int32.MaxValue) {
                 CriticalError("Достигнуто максимальное количество пользователей!");
             }
 
-            int checkUser = IsUserCorrect(user);
-            if (checkUser != USER_CORRECT) {
-                return checkUser;
-            }
+            if (name.Length > MAX_LENGTH || name.Length == 0) return USER_NAME_LENGTH;
+            if (pass.Length > MAX_LENGTH)                     return USER_PASS_LENGTH;
+            if (!User.IsPasswordCorrect(pass))                return USER_PASS_RESTRICT;
 
-            if (FindUser(user) != FIND_NAME_INVALID) {
+            if (FindUser(name, pass) != FIND_NAME_INVALID) {
                 return USER_NAME_UNIQUE;
             }
 
-            users.Add(user);
+            users.Add(new User(name, pass, block, restr));
             isChanged = true;
 
             return USER_SAVE;
@@ -157,11 +158,11 @@ namespace Lab1 {
             if (userID < 0 || userID >= users.Count)                       return FIND_NAME_INVALID;
 
             User user = users[userID];
-            if (!user.Password.Equals(oldPass))                            return FIND_PASS_INVALID;
+            if (crpt.Decrypto(user.PasswordCrypto) != oldPass)             return FIND_PASS_INVALID;
             if (user.PassRestrictions && !User.IsPasswordCorrect(newPass)) return USER_PASS_RESTRICT;
             if (newPass.Length > MAX_LENGTH || newPass.Length == 0)        return USER_PASS_LENGTH;
 
-            user.Password = newPass;
+            user.PasswordCrypto = crpt.Encrypto(newPass);
             user.PassNeedChange = false;
             isChanged = true;
 
@@ -180,7 +181,7 @@ namespace Lab1 {
 
             foreach (User user in users) {
                 if (user.PassNeedChange) {
-                    user.Password = "";
+                    user.PasswordCrypto = new byte[0];
                 }
                 byte[] name = u.GetBytes(user.Name);
                 byte[] pass = user.PasswordCrypto;
@@ -234,12 +235,12 @@ namespace Lab1 {
         public const int FIND_USER = 11;
         public const int FIND_NAME_INVALID = -10;
         public const int FIND_PASS_INVALID = -11;
-        public int FindUser(User userRequest, out int userID) {
+        public int FindUser(string name, string pass, out int userID) {
             for (userID = 0; userID < users.Count; userID++) {
                 User user = users[userID];
 
-                if (user.Name.Equals(userRequest.Name)) {
-                    if (user.Password.Equals(userRequest.Password)) {
+                if (user.Name == name) {
+                    if (crpt.Decrypto(user.PasswordCrypto) == pass) {
                         return user.Name == "admin" ? FIND_ADMIN : FIND_USER;
                     } else {
                         return FIND_PASS_INVALID;
@@ -250,8 +251,8 @@ namespace Lab1 {
             return FIND_NAME_INVALID;
         }
 
-        public int FindUser(User userRequest) {
-            return FindUser(userRequest, out _);
+        public int FindUser(string name, string pass) {
+            return FindUser(name, pass, out _);
         }
 
         private void CriticalError(string message = "Файл данных был поврежден!") {

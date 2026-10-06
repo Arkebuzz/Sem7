@@ -11,13 +11,12 @@ namespace Lab1 {
         }
 
         private void BtnOk_Click(object sender, EventArgs e) {
-            User user = new User(
+            int res = db.AddUser(
                 InpLogin.Text,
                 "",
                 CBBlock.Checked,
                 CBPassRestrict.Checked
             );
-            int res = db.AddUser(user);
             if (res == DB.USER_SAVE) {
                 Close();
             } else if (res == DB.USER_NAME_UNIQUE) {

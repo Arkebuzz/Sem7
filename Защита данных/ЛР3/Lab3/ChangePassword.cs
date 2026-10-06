@@ -15,14 +15,14 @@ namespace Lab1 {
 
             InitializeComponent();
             
-            if (db.users[userID].Password == "") {
+            if (db.users[userID].IsPasswordEmpty()) {
                 LblPassOld.Hide();
                 InpPassOld.Hide();
             }
         }
 
         private void BtnOk_Click(object sender, EventArgs e) {
-            if (!InpPassNew.Text.Equals(InpPassRepeat.Text)) {
+            if (InpPassNew.Text != InpPassRepeat.Text) {
                 InpPassNew.Text = "";
                 InpPassRepeat.Text = "";
                 MessageBox.Show("Пароли не совпадают!", "Ошибка");
