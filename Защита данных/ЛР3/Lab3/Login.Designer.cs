@@ -41,9 +41,8 @@
             this.InpLogin.Location = new System.Drawing.Point(216, 24);
             this.InpLogin.Margin = new System.Windows.Forms.Padding(4);
             this.InpLogin.Name = "InpLogin";
-            this.InpLogin.Size = new System.Drawing.Size(167, 23);
+            this.InpLogin.Size = new System.Drawing.Size(167, 29);
             this.InpLogin.TabIndex = 0;
-            this.InpLogin.TextChanged += new System.EventHandler(this.InpLogin_TextChanged);
             this.InpLogin.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.InpLogin_KeyPress);
             // 
             // InpPassword
@@ -52,7 +51,7 @@
             this.InpPassword.Margin = new System.Windows.Forms.Padding(4);
             this.InpPassword.Name = "InpPassword";
             this.InpPassword.PasswordChar = '*';
-            this.InpPassword.Size = new System.Drawing.Size(167, 23);
+            this.InpPassword.Size = new System.Drawing.Size(167, 29);
             this.InpPassword.TabIndex = 1;
             this.InpPassword.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.InpPassword_KeyPress);
             // 
@@ -83,7 +82,7 @@
             this.UserName.AutoSize = true;
             this.UserName.Location = new System.Drawing.Point(12, 24);
             this.UserName.Name = "UserName";
-            this.UserName.Size = new System.Drawing.Size(135, 17);
+            this.UserName.Size = new System.Drawing.Size(182, 24);
             this.UserName.TabIndex = 4;
             this.UserName.Text = "Имя пользователя:";
             // 
@@ -92,13 +91,13 @@
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(12, 66);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(61, 17);
+            this.label2.Size = new System.Drawing.Size(81, 24);
             this.label2.TabIndex = 5;
             this.label2.Text = "Пароль:";
             // 
             // FormLogin
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(398, 153);
             this.Controls.Add(this.label2);

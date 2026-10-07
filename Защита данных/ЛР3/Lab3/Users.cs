@@ -140,9 +140,9 @@ namespace Lab1 {
                 CriticalError("Достигнуто максимальное количество пользователей!");
             }
 
-            if (name.Length > MAX_LENGTH || name.Length == 0) return USER_NAME_LENGTH;
-            if (pass.Length > MAX_LENGTH)                     return USER_PASS_LENGTH;
-            if (!User.IsPasswordCorrect(pass))                return USER_PASS_RESTRICT;
+            if (name.Length > MAX_LENGTH || name.Length == 0)               return USER_NAME_LENGTH;
+            if (pass.Length > MAX_LENGTH)                                   return USER_PASS_LENGTH;
+            if (pass.Length > 0 && restr && !User.IsPasswordCorrect(pass))  return USER_PASS_RESTRICT;
 
             if (FindUser(name, pass) != FIND_NAME_INVALID) {
                 return USER_NAME_UNIQUE;

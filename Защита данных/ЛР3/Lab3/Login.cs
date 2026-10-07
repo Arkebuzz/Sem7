@@ -24,7 +24,7 @@ namespace Lab1 {
 
         private void BtnLogin_Click(object sender, EventArgs e) {
             int userID;
-            int res = db.FindUser(InpLogin.Text, InpPassword.Text, out userID);
+            int res = db.FindUser(InpLogin.Text.ToLower(), InpPassword.Text, out userID);
 
             if (res > 0) {
                 Hide();
@@ -87,11 +87,6 @@ namespace Lab1 {
                 e.Handled = true;
                 BtnLogin.Focus();
             }
-        }
-
-        private void InpLogin_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }
