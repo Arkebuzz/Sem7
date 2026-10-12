@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="Database/Database.sqlproj" Id="c123aa0c-7053-44b1-abe9-5f5b0b6614ca">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Lab4.sqlproj" Id="f76dd2f0-942e-4989-a274-e56ccd908e10">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="TestProject/TestProject.csproj" Id="2f3d54ab-c9af-4f9b-9f61-e42368df7924" />
+</Solution>
