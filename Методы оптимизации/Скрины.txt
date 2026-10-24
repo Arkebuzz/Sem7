@@ -1,0 +1,1 @@
+mkdir cropped 2>nul & for %f in ("Снимок экрана (*).png") do @ffmpeg -y -loglevel error -i "%f" -vf "crop=1160:1160:700:255" "cropped\%~nf.png"
