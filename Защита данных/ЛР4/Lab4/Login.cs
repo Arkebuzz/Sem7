@@ -1,13 +1,12 @@
 ﻿using System;
-using System.IO;
 using System.Windows.Forms;
 
 namespace Lab1 {
     public partial class FormLogin : Form {
-        DB db;
+        CryptoDB db;
         int invalidPassCounter;
 
-        public FormLogin(DB db) {
+        public FormLogin(CryptoDB db) {
             InitializeComponent();
             this.db = db;
             ResetForm();

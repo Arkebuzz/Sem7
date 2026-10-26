@@ -1,4 +1,5 @@
-﻿using Org.BouncyCastle.Crypto.Engines;
+﻿using Org.BouncyCastle.Crypto.Digests;
+using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Parameters;
 using System;
 using System.Collections.Generic;
@@ -8,12 +9,12 @@ using System.Text;
 using System.Windows.Forms;
 
 namespace Lab1 {
-    public class Crypto {
+    public class CryptoGamma {
         private readonly byte a;
         private readonly byte c;
         private readonly byte g0;
 
-        public Crypto(byte a = 5, byte c = 3, byte g0 = 1) {
+        public CryptoGamma(byte a = 5, byte c = 3, byte g0 = 1) {
             this.a = a;
             this.c = c;
             this.g0 = g0;
@@ -55,7 +56,7 @@ namespace Lab1 {
     }
 
     public class User {
-        private Crypto crpt = new Crypto();
+        private CryptoGamma crpt = new CryptoGamma();
 
         public string Name { get; set; }
         public bool PassNeedChange { get; set; }
@@ -109,19 +110,13 @@ namespace Lab1 {
     public class DB {
         public const int MAX_LENGTH = 255 / 2;
 
-        private byte[] hash;
-        public string fileName;
-        MemoryStream f;
+        protected CryptoGamma crpt = new CryptoGamma();
 
-        private Crypto crpt = new Crypto();
-
+        protected MemoryStream f;
         public bool isChanged;
         public List<User> users;
 
-        public DB(string fileName, byte[] hash, MemoryStream memory = null) {
-            this.fileName = fileName;
-            this.hash = hash;
-
+        public DB(MemoryStream memory = null) {
             isChanged = false;
             users = new List<User>();
 
@@ -147,7 +142,8 @@ namespace Lab1 {
         public const int USER_SAVE = 200;
         public int AddUser(string name, string pass, bool block, bool restr) {
             if (users.Count == Int32.MaxValue) {
-                CriticalError("Достигнуто максимальное количество пользователей!");
+                MessageBox.Show("Достигнуто максимальное количество пользователей!", "Критическая ошибка");
+                return -1;
             }
 
             if (name.Length > MAX_LENGTH || name.Length == 0)               return USER_NAME_LENGTH;
@@ -207,17 +203,6 @@ namespace Lab1 {
             isChanged = false;
         }
 
-        public void WriteDB() {
-            byte[] data = f.ToArray();
-            byte[] crypto = new byte[data.Length];
-
-            RC4Engine rc4 = new RC4Engine();
-            rc4.Init(true, new KeyParameter(hash));
-            rc4.ProcessBytes(data, 0, data.Length, crypto, 0);
-
-            File.WriteAllBytes(fileName, crypto);
-        }
-
         public void LoadDB() {
             byte[] data = new byte[4];
             f.Seek(0, SeekOrigin.Begin);
@@ -230,13 +215,13 @@ namespace Lab1 {
                 int size = f.ReadByte();
                 byte[] name = new byte[size];
                 if (f.Read(name, 0, size) != size) {
-                    CriticalError();
+                    throw new ArgumentException("Ошибка разбора файла!");
                 }
 
                 size = f.ReadByte();
                 byte[] pass = new byte[size];
                 if (f.Read(pass, 0, size) != size) {
-                    CriticalError();
+                    throw new ArgumentException("Ошибка разбора файла!");
                 }
 
                 int userParams = f.ReadByte();
@@ -245,6 +230,11 @@ namespace Lab1 {
 
                 users.Add(new User(name, pass, block, restrict));
             }
+
+            if (FindUser("admin", null) != FIND_PASS_INVALID) {
+                throw new ArgumentException("Ошибка разбора файла!");
+            }
+
             isChanged = false;
         }
 
@@ -271,11 +261,57 @@ namespace Lab1 {
         public int FindUser(string name, string pass) {
             return FindUser(name, pass, out _);
         }
+    }
 
-        private void CriticalError(string message = "Файл данных был поврежден!") {
-            f.Close();
-            MessageBox.Show(message, "Критическая ошибка");
-            Environment.Exit(0);
+    public class CryptoDB : DB {
+        public DB db;
+        string fileName;
+        byte[] hash;
+
+        public CryptoDB(string fileName, byte[] hash) : base(DecryptoFile(fileName, hash)) {
+            this.fileName = fileName;
+            this.hash = hash;
+        }
+
+        public static byte[] GetHash(string text) {
+            MD2Digest md2 = new MD2Digest();
+
+            byte[] bytePass = Encoding.Unicode.GetBytes(text);
+            md2.BlockUpdate(bytePass, 0, bytePass.Length);
+
+            byte[] hash = new byte[md2.GetDigestSize()];
+            md2.DoFinal(hash, 0);
+
+            return hash;
+        }
+
+        private static MemoryStream DecryptoFile(string fileName, byte[] hash) {
+            if (!File.Exists(fileName)) {
+                return null;
+            }
+
+            RC4Engine rc4 = new RC4Engine();
+            rc4.Init(false, new KeyParameter(hash));
+
+            byte[] crypto = File.ReadAllBytes(fileName);
+            byte[] data = new byte[crypto.Length];
+
+            rc4.ProcessBytes(crypto, 0, crypto.Length, data, 0);
+
+            MemoryStream memory = new MemoryStream();
+            memory.Write(data, 0, data.Length);
+            return memory;
+        }
+
+        public void WriteDB() {
+            byte[] data = f.ToArray();
+            byte[] crypto = new byte[data.Length];
+
+            RC4Engine rc4 = new RC4Engine();
+            rc4.Init(true, new KeyParameter(hash));
+            rc4.ProcessBytes(data, 0, data.Length, crypto, 0);
+
+            File.WriteAllBytes(fileName, crypto);
         }
     }
 }

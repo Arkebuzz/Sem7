@@ -83,7 +83,7 @@
             this.labelProductName.Name = "labelProductName";
             this.labelProductName.Size = new System.Drawing.Size(451, 26);
             this.labelProductName.TabIndex = 19;
-            this.labelProductName.Text = "Название программы: ЛР1";
+            this.labelProductName.Text = "Название программы: ЛР по Защите данных";
             this.labelProductName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelVersion
@@ -95,7 +95,7 @@
             this.labelVersion.Name = "labelVersion";
             this.labelVersion.Size = new System.Drawing.Size(451, 26);
             this.labelVersion.TabIndex = 0;
-            this.labelVersion.Text = "Версия: v1.0";
+            this.labelVersion.Text = "Версия: v1.4";
             this.labelVersion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelCopyright
@@ -134,7 +134,7 @@
             this.textBoxDescription.Size = new System.Drawing.Size(451, 193);
             this.textBoxDescription.TabIndex = 23;
             this.textBoxDescription.TabStop = false;
-            this.textBoxDescription.Text = "Описание\r\nВариант 8: Наличие латинских букв и символов кириллицы.";
+            this.textBoxDescription.Text = resources.GetString("textBoxDescription.Text");
             // 
             // okButton
             // 
@@ -151,7 +151,7 @@
             // AboutForm
             // 
             this.AcceptButton = this.okButton;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(725, 435);
             this.Controls.Add(this.tableLayoutPanel);

@@ -18,8 +18,9 @@ namespace Lab1
             if (unlock.ShowDialog() != DialogResult.OK) {
                 return;
             }
-            DB db = unlock.db;
+            CryptoDB db = unlock.db;
             unlock.Dispose();
+
             Application.Run(new FormLogin(db));
         }
     }
