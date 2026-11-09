@@ -1,11 +1,11 @@
-﻿using OpenQA.Selenium;
-using OpenQA.Selenium.Appium;
+﻿using OpenQA.Selenium.Appium;
 using OpenQA.Selenium.Appium.Android;
 
-namespace SettingsTests {
+namespace CalculatorTests {
     [TestClass]
-    public class SettingsTests {
-        private AndroidDriver _driver;
+    [DoNotParallelize]
+    public class CalculatorTests {
+        private AndroidDriver driver;
 
         [TestInitialize]
         public void Setup() {
@@ -14,48 +14,66 @@ namespace SettingsTests {
             options.AutomationName = "UiAutomator2";
             options.DeviceName = "emulator-5554";
 
-            options.AddAdditionalAppiumOption("appPackage", "com.android.settings");
-            options.AddAdditionalAppiumOption("appActivity", ".Settings");
+            options.AddAdditionalAppiumOption("appPackage", "com.android.calculator2");
+            options.AddAdditionalAppiumOption("appActivity", "com.android.calculator2.Calculator");
 
-            _driver = new AndroidDriver(new Uri("http://127.0.0.1:4723"), options);
-            _driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+            driver = new AndroidDriver(new Uri("http://127.0.0.1:4723"), options);
+            driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
         }
 
         [TestMethod]
-        public void BatterySaver_Navigation_ShouldWork() {
-            var step1 = _driver.FindElement(MobileBy.AndroidUIAutomator(
-                "new UiSelector().resourceId(\"com.android.settings:id/dashboard_tile\").instance(3)"));
-            step1.Click();
+        public void Add() {
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_3")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/op_add")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/eq")).Click();
 
-            var batteryHeader = _driver.FindElement(By.XPath("//*[@text='Battery']"));
-            Assert.IsTrue(batteryHeader.Displayed, "Экран Battery не открылся");
+            var result = driver.FindElement(MobileBy.Id("com.android.calculator2:id/result"));
+            Assert.AreEqual("25", result.Text, $"Результат сложения неверный: ожидалось '25', получено: '{result.Text}'!");
+        }
 
-            var step3 = _driver.FindElement(MobileBy.AccessibilityId("Battery saver"));
-            step3.Click();
+        [TestMethod]
+        public void Mult() {
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_5")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/op_mul")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/eq")).Click();
 
-            var saverHeader = _driver.FindElement(By.XPath("//*[contains(@text, 'Battery saver')]"));
-            Assert.IsTrue(saverHeader.Displayed, "Экран Battery saver не открылся");
+            var result = driver.FindElement(MobileBy.Id("com.android.calculator2:id/result"));
+            Assert.AreEqual("50", result.Text, $"Результат сложения неверный: ожидалось '50', получено: '{result.Text}'!");
+        }
 
-            var step4 = _driver.FindElement(MobileBy.AccessibilityId("Navigate up"));
-            step4.Click();
+        [TestMethod]
+        public void Div() {
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_0")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/op_div")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/eq")).Click();
 
-            var batteryHeaderBack = _driver.FindElement(By.XPath("//*[@text='Battery']"));
-            Assert.IsTrue(batteryHeaderBack.Displayed, "Не вернулись на экран Battery");
+            var result = driver.FindElement(MobileBy.Id("com.android.calculator2:id/result"));
+            Assert.AreEqual("10", result.Text, $"Результат сложения неверный: ожидалось '10', получено: '{result.Text}'!");
+        }
 
-            var step5 = _driver.FindElement(MobileBy.AndroidUIAutomator(
-                "new UiSelector().resourceId(\"com.android.settings:id/dashboard_tile\").instance(3)"));
-            step5.Click();
 
-            var step6 = _driver.FindElement(MobileBy.AccessibilityId("Battery saver"));
-            step6.Click();
+        [TestMethod]
+        public void Smart() {
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/op_add")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/op_mul")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/digit_2")).Click();
+            driver.FindElement(MobileBy.Id("com.android.calculator2:id/eq")).Click();
 
-            var step7 = _driver.FindElement(MobileBy.AccessibilityId("Navigate up"));
-            step7.Click();
+            var result = driver.FindElement(MobileBy.Id("com.android.calculator2:id/result"));
+            Assert.AreEqual("6", result.Text, $"Результат сложения неверный: ожидалось '6', получено: '{result.Text}'!");
         }
 
         [TestCleanup]
         public void TearDown() {
-            _driver?.Quit();
+            driver?.Quit();
         }
     }
 }

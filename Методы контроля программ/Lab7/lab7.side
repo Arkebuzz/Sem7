@@ -1,0 +1,378 @@
+{
+  "id": "1587084c-f358-4114-a261-89469f274170",
+  "version": "3.0",
+  "name": "New Project",
+  "url": "http://www.google.com",
+  "urls": [
+    "http://www.google.com"
+  ],
+  "plugins": [],
+  "suites": [
+    {
+      "id": "200c273e-e079-48dd-95b6-27ef6700addd",
+      "name": "New Suite",
+      "parallel": false,
+      "persistSession": false,
+      "tests": [],
+      "timeout": 30000
+    }
+  ],
+  "tests": [
+    {
+      "id": "dc88bb2b-8002-40f7-93b5-a69afa3e3dcd",
+      "name": "1",
+      "commands": [
+        {
+          "id": "c734c963-acaf-4a75-96c9-777762117202",
+          "command": "open",
+          "target": "https://the-internet.herokuapp.com/login",
+          "value": ""
+        },
+        {
+          "command": "click",
+          "target": "id=username",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "0a7911c6-b813-4f31-b87e-c810c22c74d7",
+          "targets": [
+            [
+              "id=username",
+              "id"
+            ],
+            [
+              "name=username",
+              "name"
+            ],
+            [
+              "css=#username",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@id='username'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//form[@id='login']/div/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "type",
+          "target": "id=username",
+          "value": "tomsmith",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "0b313247-3298-4787-aba0-d952a8fb24f0",
+          "targets": [
+            [
+              "id=username",
+              "id"
+            ],
+            [
+              "name=username",
+              "name"
+            ],
+            [
+              "css=#username",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@id='username'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//form[@id='login']/div/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "id=password",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "736f92ed-9605-4635-af05-4ef065c443ed",
+          "targets": [
+            [
+              "id=password",
+              "id"
+            ],
+            [
+              "name=password",
+              "name"
+            ],
+            [
+              "css=#password",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@id='password'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//form[@id='login']/div[2]/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "type",
+          "target": "id=password",
+          "value": "SuperSecretPassword!",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "3a5f0168-ef07-45c8-b9e6-2d22ea0efdcb",
+          "targets": [
+            [
+              "id=password",
+              "id"
+            ],
+            [
+              "name=password",
+              "name"
+            ],
+            [
+              "css=#password",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@id='password'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//form[@id='login']/div[2]/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "css=i",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "2f020f80-7dd5-4b6a-af7b-8e6a667887ff",
+          "targets": [
+            [
+              "css=i",
+              "css:finder"
+            ],
+            [
+              "xpath=(//form[@id='login']/button/i)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//i[contains(.,' Login')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForText",
+          "target": "id=flash",
+          "value": " You logged into a secure area!\n×",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "06d57066-e058-4301-ba65-9e421c9bc01b",
+          "targets": [
+            [
+              "id=flash",
+              "id"
+            ],
+            [
+              "css=[data-alert]",
+              "css:data-attr"
+            ],
+            [
+              "css=#flash",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='flash'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='flash-messages']/div)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "118a054e-a38d-4ff4-b5a4-ecd9ecf60122",
+      "name": "2",
+      "commands": [
+        {
+          "id": "cfdc8396-45c9-4aec-b0ab-dbcbd6ecbda9",
+          "command": "open",
+          "target": "https://the-internet.herokuapp.com/login",
+          "value": ""
+        },
+        {
+          "command": "click",
+          "target": "id=username",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "43c21c89-0d1b-417a-a268-47a614c2e2d1",
+          "targets": [
+            [
+              "id=username",
+              "id"
+            ],
+            [
+              "name=username",
+              "name"
+            ],
+            [
+              "css=#username",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@id='username'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//form[@id='login']/div/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "type",
+          "target": "id=username",
+          "value": "AAA",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "c1c4d2d6-f420-4b39-bd23-eede93f28d45",
+          "targets": [
+            [
+              "id=username",
+              "id"
+            ],
+            [
+              "name=username",
+              "name"
+            ],
+            [
+              "css=#username",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@id='username'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//form[@id='login']/div/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "type",
+          "target": "id=password",
+          "value": "123456",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "fc3a5d06-ae1c-40bb-bc41-1bc228763a88",
+          "targets": [
+            [
+              "id=password",
+              "id"
+            ],
+            [
+              "name=password",
+              "name"
+            ],
+            [
+              "css=#password",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@id='password'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//form[@id='login']/div[2]/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "css=i",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "30a93e25-d891-4bd7-94d8-dff68ad382fd",
+          "targets": [
+            [
+              "css=i",
+              "css:finder"
+            ],
+            [
+              "xpath=(//form[@id='login']/button/i)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//i[contains(.,' Login')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForText",
+          "target": "id=flash",
+          "value": " Your username is invalid!\n×",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "e5793679-2e2b-491c-ae3a-64a55b51d066",
+          "targets": [
+            [
+              "id=flash",
+              "id"
+            ],
+            [
+              "css=[data-alert]",
+              "css:data-attr"
+            ],
+            [
+              "css=#flash",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='flash'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='flash-messages']/div)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "dependencies": {},
+    "tests": [],
+    "jest": {
+      "extraGlobals": []
+    }
+  }
+}
