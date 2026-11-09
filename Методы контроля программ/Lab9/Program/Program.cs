@@ -1,14 +1,11 @@
 ﻿using System;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
 class Program {
     static void Main(string[] args) {
-        // --- проверка аргументов ---
         if (args.Length < 1 || args.Length > 2) {
-            Console.WriteLine("Использование: SortLab.exe <файл> [quick|bubble]");
-            Console.WriteLine("Пример:       SortLab.exe data_2kb.txt bubble");
+            Console.WriteLine("Использование: Program.exe <файл> [quick|bubble]");
             return;
         }
 
@@ -25,7 +22,6 @@ class Program {
             return;
         }
 
-        // --- загрузка с проверкой данных ---
         int[] arr;
         try {
             arr = File.ReadAllLines(file).Where(l => !string.IsNullOrWhiteSpace(l)).Select(int.Parse).ToArray();
@@ -46,15 +42,10 @@ class Program {
 
         Console.WriteLine($"{arr.Length} элементов, алгоритм: {algo}");
 
-        var sw = Stopwatch.StartNew();
-
-        if (algo == "quick") QuickSort(arr, 0, arr.Length - 1);
-        else BubbleSort(arr);
-
-        sw.Stop();
-        Console.WriteLine($"Время: {sw.ElapsedMilliseconds} мс");
-        Console.WriteLine("Готово. Жми Enter для выхода.");
-        Console.ReadLine(); // чтобы dotTrace успел снять снапшот
+        if (algo == "quick") 
+            QuickSort(arr, 0, arr.Length - 1);
+        else 
+            BubbleSort(arr);
     }
 
     static void QuickSort(int[] a, int l, int r) {
