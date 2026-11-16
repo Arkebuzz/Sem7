@@ -47,6 +47,7 @@
             this.BtnExtract = new System.Windows.Forms.Button();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.label4 = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabFile.SuspendLayout();
@@ -129,6 +130,7 @@
             this.BtnBrowseUserFile.TabIndex = 12;
             this.BtnBrowseUserFile.Text = "Обзор";
             this.BtnBrowseUserFile.UseVisualStyleBackColor = true;
+            this.BtnBrowseUserFile.Click += new System.EventHandler(this.BtnBrowseUserFile_Click);
             // 
             // InputUserFile
             // 
@@ -174,6 +176,7 @@
             this.BtnBrowseContainer.TabIndex = 15;
             this.BtnBrowseContainer.Text = "Обзор";
             this.BtnBrowseContainer.UseVisualStyleBackColor = true;
+            this.BtnBrowseContainer.Click += new System.EventHandler(this.BtnBrowseContainer_Click);
             // 
             // InputContainer
             // 
@@ -181,6 +184,7 @@
             this.InputContainer.Name = "InputContainer";
             this.InputContainer.Size = new System.Drawing.Size(470, 26);
             this.InputContainer.TabIndex = 14;
+            this.InputContainer.TextChanged += new System.EventHandler(this.InputContainer_TextChanged);
             // 
             // label1
             // 
@@ -198,7 +202,7 @@
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.InputPassRepeat);
             this.groupBox1.Controls.Add(this.InputPassword);
-            this.groupBox1.Location = new System.Drawing.Point(17, 127);
+            this.groupBox1.Location = new System.Drawing.Point(17, 165);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(485, 107);
             this.groupBox1.TabIndex = 16;
@@ -231,6 +235,7 @@
             this.InputPassRepeat.Name = "InputPassRepeat";
             this.InputPassRepeat.Size = new System.Drawing.Size(204, 26);
             this.InputPassRepeat.TabIndex = 8;
+            this.InputPassRepeat.UseSystemPasswordChar = true;
             // 
             // InputPassword
             // 
@@ -238,40 +243,54 @@
             this.InputPassword.Name = "InputPassword";
             this.InputPassword.Size = new System.Drawing.Size(204, 26);
             this.InputPassword.TabIndex = 7;
+            this.InputPassword.UseSystemPasswordChar = true;
             // 
             // BtnInsert
             // 
-            this.BtnInsert.Location = new System.Drawing.Point(17, 551);
+            this.BtnInsert.Location = new System.Drawing.Point(17, 596);
             this.BtnInsert.Name = "BtnInsert";
             this.BtnInsert.Size = new System.Drawing.Size(132, 29);
             this.BtnInsert.TabIndex = 13;
             this.BtnInsert.Text = "Встроить";
             this.BtnInsert.UseVisualStyleBackColor = true;
+            this.BtnInsert.Click += new System.EventHandler(this.BtnInsert_Click);
             // 
             // BtnExtract
             // 
-            this.BtnExtract.Location = new System.Drawing.Point(370, 551);
+            this.BtnExtract.Location = new System.Drawing.Point(363, 596);
             this.BtnExtract.Name = "BtnExtract";
             this.BtnExtract.Size = new System.Drawing.Size(132, 29);
             this.BtnExtract.TabIndex = 19;
             this.BtnExtract.Text = "Извлечь";
             this.BtnExtract.UseVisualStyleBackColor = true;
+            this.BtnExtract.Click += new System.EventHandler(this.BtnExtract_Click);
             // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.tabControl1);
-            this.groupBox2.Location = new System.Drawing.Point(17, 250);
+            this.groupBox2.Location = new System.Drawing.Point(17, 289);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(485, 286);
             this.groupBox2.TabIndex = 20;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Встраиваемая информация:";
             // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(22, 119);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(175, 20);
+            this.label4.TabIndex = 21;
+            this.label4.Text = "Доступный объем: -";
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(515, 591);
+            this.ClientSize = new System.Drawing.Size(515, 637);
+            this.Controls.Add(this.label4);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.BtnExtract);
             this.Controls.Add(this.BtnInsert);
@@ -326,6 +345,7 @@
         private System.Windows.Forms.Button BtnExtract;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Label label4;
     }
 }
 

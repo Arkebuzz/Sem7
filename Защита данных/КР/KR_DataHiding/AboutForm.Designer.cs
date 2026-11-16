@@ -59,7 +59,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(368, 131);
             this.label3.TabIndex = 2;
-            this.label3.Text = "КУРСОВАЯ РАБОТА\r\nпо дисциплине «Защита данных»\r\n\r\nТема: Разработка программы скры" +
+            this.label3.Text = "КУРСОВАЯ РАБОТА\r\nпо дисциплине 'Защита данных'\r\n\r\nТема: Разработка программы скры" +
     "тия и извлечения информации в звуковых файлах";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
