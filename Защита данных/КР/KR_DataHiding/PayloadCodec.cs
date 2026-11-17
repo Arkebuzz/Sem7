@@ -5,18 +5,18 @@ using System.Text;
 namespace KR_DataHiding {
     // Извлечённые из контейнера данные.
     public class ExtractedPayload {
-        public string FileName; // null для сообщения
+        public string FileName;  // null для сообщения
         public byte[] Content;
     }
 
-    // Структура скрываемого блока (см. таблицу в задании):
+    // Структура скрываемого блока:
     //   GOOD (4) | padBits (1) | flag (1) |
     //   для сообщения: размер (8) | сообщение;
     //   для файла: размер имени (2) | имя | размер файла (8) | содержимое.
     // При наличии пароля весь блок целиком дополняется нулями до кратности
     // 64 битам и шифруется 'Магмой'.
     public class PayloadCodec {
-        private const uint SignatureValue = 0x444F4F47; // "GOOD" в little-endian
+        private const uint SignatureValue = 0x444F4F47;  // "GOOD" в little-endian
 
         public static byte[] Build(byte[] content, string fileName, string password) {
             using (MemoryStream stream = new MemoryStream()) {

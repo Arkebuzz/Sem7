@@ -47,7 +47,7 @@
             this.BtnExtract = new System.Windows.Forms.Button();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.label4 = new System.Windows.Forms.Label();
+            this.LblAvailableSize = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabFile.SuspendLayout();
@@ -275,22 +275,22 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Встраиваемая информация:";
             // 
-            // label4
+            // LblAvailableSize
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(22, 119);
-            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(175, 20);
-            this.label4.TabIndex = 21;
-            this.label4.Text = "Доступный объем: -";
+            this.LblAvailableSize.AutoSize = true;
+            this.LblAvailableSize.Location = new System.Drawing.Point(22, 119);
+            this.LblAvailableSize.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LblAvailableSize.Name = "LblAvailableSize";
+            this.LblAvailableSize.Size = new System.Drawing.Size(175, 20);
+            this.LblAvailableSize.TabIndex = 21;
+            this.LblAvailableSize.Text = "Доступный объем: -";
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(515, 637);
-            this.Controls.Add(this.label4);
+            this.Controls.Add(this.LblAvailableSize);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.BtnExtract);
             this.Controls.Add(this.BtnInsert);
@@ -345,7 +345,7 @@
         private System.Windows.Forms.Button BtnExtract;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label LblAvailableSize;
     }
 }
 

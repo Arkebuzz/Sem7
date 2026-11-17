@@ -3,7 +3,6 @@ using System.Security.Cryptography;
 using System.Text;
 
 namespace KR_DataHiding {
-    // Блочный шифр 'Магма' (ГОСТ Р 34.12-2015): блок 64 бита, ключ 256 бит.
     public class Magma {
         private const int BlockSize = 8;
 
@@ -65,7 +64,7 @@ namespace KR_DataHiding {
                     a0 = next;
                 }
 
-                // Последнее преобразование G* не переставляет половины.
+                // Последнее преобразование G не переставляет половины.
                 WriteUInt32BE(result, offset, a0);
                 WriteUInt32BE(result, offset + 4, a1);
             }

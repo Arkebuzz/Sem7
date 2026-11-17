@@ -12,23 +12,6 @@ namespace KR_DataHiding {
             container = null;
         }
 
-        private void InputContainer_TextChanged(object sender, EventArgs e) {
-            container = null;
-            label4.Text = "Доступный объем: -";
-
-            string path = InputContainer.Text.Trim();
-            if (!File.Exists(path)) {
-                return;
-            }
-
-            try {
-                container = WavFile.Load(path);
-                label4.Text = "Доступный объем: " + container.CapacityBytes + " байт";
-            } catch (Exception) {
-                // Ошибку покажем при вставке или извлечении.
-            }
-        }
-
         private void MenuClose_Click(object sender, EventArgs e) {
             Close();
         }
@@ -41,8 +24,8 @@ namespace KR_DataHiding {
         private void BtnBrowseContainer_Click(object sender, EventArgs e) {
             using (OpenFileDialog dialog = new OpenFileDialog()) {
                 dialog.Title = "Выбор файла-контейнера";
-                dialog.Filter = "Звуковые файлы WAV (*.wav)|*.wav|Все файлы (*.*)|*.*";
-                if (dialog.ShowDialog(this) == DialogResult.OK) {
+                dialog.Filter = "Звуковые файлы WAV (*.wav)|*.wav";
+                if (dialog.ShowDialog() == DialogResult.OK) {
                     InputContainer.Text = dialog.FileName;
                 }
             }
@@ -52,9 +35,27 @@ namespace KR_DataHiding {
             using (OpenFileDialog dialog = new OpenFileDialog()) {
                 dialog.Title = "Выбор файла для встраивания";
                 dialog.Filter = "Все файлы (*.*)|*.*";
-                if (dialog.ShowDialog(this) == DialogResult.OK) {
+                if (dialog.ShowDialog() == DialogResult.OK) {
                     InputUserFile.Text = dialog.FileName;
                 }
+            }
+        }
+
+        private void InputContainer_TextChanged(object sender, EventArgs e) {
+            container = null;
+            LblAvailableSize.Text = "Доступный объем: -";
+
+            string path = InputContainer.Text.Trim();
+            if (!File.Exists(path)) {
+                return;
+            }
+
+            try {
+                container = WavFile.Load(path);
+                LblAvailableSize.Text = "Доступный объем: " + container.CapacityBytes + " байт";
+            }
+            catch (Exception) {
+                // Ошибку покажем при вставке или извлечении.
             }
         }
 
@@ -100,7 +101,7 @@ namespace KR_DataHiding {
                     dialog.FileName = Path.GetFileNameWithoutExtension(containerPath) + "_stego.wav";
                     dialog.InitialDirectory = Path.GetDirectoryName(Path.GetFullPath(containerPath));
 
-                    if (dialog.ShowDialog(this) != DialogResult.OK) {
+                    if (dialog.ShowDialog() != DialogResult.OK) {
                         InputContainer_TextChanged(null, null);
                         return;
                     }
@@ -109,7 +110,7 @@ namespace KR_DataHiding {
 
                     InputContainer.Text = dialog.FileName;
                     MessageBox.Show(
-                        this, "Информация успешно встроена.\nФайл сохранён: " + dialog.FileName,
+                        "Информация успешно встроена.\nФайл сохранён: " + dialog.FileName,
                         "Встраивание", MessageBoxButtons.OK, MessageBoxIcon.Information
                     );
                 }
@@ -129,7 +130,7 @@ namespace KR_DataHiding {
 
                 if (result.FileName == null) {
                     MessageBox.Show(
-                        this, Encoding.UTF8.GetString(result.Content),
+                        Encoding.UTF8.GetString(result.Content),
                         "Извлечённое сообщение", MessageBoxButtons.OK, MessageBoxIcon.Information
                     );
                     return;
@@ -142,10 +143,10 @@ namespace KR_DataHiding {
                     string fileName = Path.GetFileName(result.FileName);
                     dialog.FileName = string.IsNullOrEmpty(fileName) ? "extracted_file" : fileName;
 
-                    if (dialog.ShowDialog(this) == DialogResult.OK) {
+                    if (dialog.ShowDialog() == DialogResult.OK) {
                         File.WriteAllBytes(dialog.FileName, result.Content);
                         MessageBox.Show(
-                            this, "Файл успешно извлечён и сохранён.",
+                            "Файл успешно извлечён и сохранён.",
                             "Извлечение", MessageBoxButtons.OK, MessageBoxIcon.Information
                         );
                     }
@@ -156,7 +157,7 @@ namespace KR_DataHiding {
         }
 
         private void ShowError(string message) {
-            MessageBox.Show(this, message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

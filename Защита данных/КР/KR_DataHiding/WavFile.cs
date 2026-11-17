@@ -3,7 +3,6 @@ using System.IO;
 using System.Text;
 
 namespace KR_DataHiding {
-    // WAV-файл: один бит скрытой информации в младшем байте каждой выборки PCM.
     public class WavFile {
         private byte[] bytes;
         private int dataOffset;
