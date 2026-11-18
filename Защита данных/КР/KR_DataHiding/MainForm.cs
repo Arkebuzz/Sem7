@@ -1,12 +1,12 @@
 ﻿using System;
 using System.IO;
-using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Windows.Forms;
 
 namespace KR_DataHiding {
     public partial class MainForm : Form {
         private WavFile container;
+        private string err_load;
 
         public MainForm() {
             InitializeComponent();
@@ -55,8 +55,8 @@ namespace KR_DataHiding {
                 container = WavFile.Load(path);
                 LblAvailableSize.Text = "Доступный объем: " + container.CapacityBytes + " байт";
             }
-            catch (Exception) {
-                // Ошибку покажем при вставке или извлечении.
+            catch (Exception ex) {
+                err_load = ex.Message;
             }
         }
 
@@ -64,12 +64,14 @@ namespace KR_DataHiding {
             try {
                 string containerPath = InputContainer.Text.Trim();
                 if (container == null) {
-                    ShowError("Не удалось загрузить файл-контейнер. Выберите корректный WAV-файл.");
+                    ShowError(err_load);
                     return;
                 }
 
                 string password = InputPassword.Text;
-                if (password.Length > 0 && password != InputPassRepeat.Text) {
+                if (password != InputPassRepeat.Text) {
+                    InputPassword.Text = "";
+                    InputPassRepeat.Text = "";
                     ShowError("Введённые парольные фразы не совпадают.");
                     return;
                 }
@@ -95,6 +97,8 @@ namespace KR_DataHiding {
 
                 byte[] hidden = PayloadCodec.Build(content, fileName, password);
                 container.Insert(hidden);
+                InputPassword.Text = "";
+                InputPassRepeat.Text = "";
 
                 using (SaveFileDialog dialog = new SaveFileDialog()) {
                     dialog.Title = "Сохранение файла-контейнера";
@@ -123,11 +127,13 @@ namespace KR_DataHiding {
         private void BtnExtract_Click(object sender, EventArgs e) {
             try {
                 if (container == null) {
-                    ShowError("Не удалось загрузить файл-контейнер. Выберите корректный WAV-файл.");
+                    ShowError(err_load);
                     return;
                 }
 
                 ExtractedPayload result = PayloadCodec.Extract(container, InputPassword.Text);
+                InputPassword.Text = "";
+                InputPassRepeat.Text = "";
 
                 if (result.FileName == null) {
                     MessageBox.Show(
