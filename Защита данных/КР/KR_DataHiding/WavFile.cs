@@ -9,14 +9,14 @@ namespace KR_DataHiding {
         private int dataLength;
         private int bytesPerSample;
 
-        public long CapacityBytes;
+        public int CapacityBytes;
 
         private WavFile(byte[] bytes, int dataOffset, int dataLength, int bytesPerSample) {
             this.bytes = bytes;
             this.dataOffset = dataOffset;
             this.dataLength = dataLength;
             this.bytesPerSample = bytesPerSample;
-            CapacityBytes = dataLength / bytesPerSample / 8;
+            this.CapacityBytes = dataLength / bytesPerSample / 8;
         }
 
         public static WavFile Load(string path) {
@@ -93,10 +93,10 @@ namespace KR_DataHiding {
                 throw new Exception($"Недостаточно места в контейнере: требуется {data.Length} байт, доступно {CapacityBytes} байт.");
             }
 
-            long bitIndex = 0;
+            int bitIndex = 0;
             for (int i = 0; i < data.Length; i++) {
                 for (int bit = 7; bit >= 0; bit--) {
-                    int index = dataOffset + (int)(bitIndex * bytesPerSample);
+                    int index = dataOffset + bitIndex * bytesPerSample;
                     bytes[index] = (byte)((bytes[index] & 0xFE) | ((data[i] >> bit) & 1));
                     bitIndex++;
                 }
@@ -104,18 +104,17 @@ namespace KR_DataHiding {
         }
 
         // Читает байты с начала секции данных.
-        public byte[] Extract(long byteCount) {
+        public byte[] Extract(int byteCount) {
             if (byteCount < 0 || byteCount > CapacityBytes) {
                 throw new Exception("В контейнере недостаточно данных.");
             }
 
-            byte[] result = new byte[(int)byteCount];
-            long bitIndex = 0;
-
+            byte[] result = new byte[byteCount];
+            int bitIndex = 0;
             for (int i = 0; i < result.Length; i++) {
                 int value = 0;
                 for (int bit = 0; bit < 8; bit++) {
-                    int index = dataOffset + (int)(bitIndex * bytesPerSample);
+                    int index = dataOffset + bitIndex * bytesPerSample;
                     value = (value << 1) | (bytes[index] & 1);
                     bitIndex++;
                 }

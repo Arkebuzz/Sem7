@@ -48,6 +48,9 @@
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.LblAvailableSize = new System.Windows.Forms.Label();
+            this.ExtrToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.InsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.InfoToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabFile.SuspendLayout();
@@ -72,6 +75,8 @@
             // файлToolStripMenuItem
             // 
             this.файлToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.InsToolStripMenuItem,
+            this.ExtrToolStripMenuItem,
             this.MenuClose});
             this.файлToolStripMenuItem.Name = "файлToolStripMenuItem";
             this.файлToolStripMenuItem.Size = new System.Drawing.Size(59, 24);
@@ -80,13 +85,14 @@
             // MenuClose
             // 
             this.MenuClose.Name = "MenuClose";
-            this.MenuClose.Size = new System.Drawing.Size(136, 26);
+            this.MenuClose.Size = new System.Drawing.Size(224, 26);
             this.MenuClose.Text = "Выход";
             this.MenuClose.Click += new System.EventHandler(this.MenuClose_Click);
             // 
             // справкаToolStripMenuItem
             // 
             this.справкаToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.InfoToolStripMenuItem1,
             this.MenuAbout});
             this.справкаToolStripMenuItem.Name = "справкаToolStripMenuItem";
             this.справкаToolStripMenuItem.Size = new System.Drawing.Size(81, 24);
@@ -95,7 +101,7 @@
             // MenuAbout
             // 
             this.MenuAbout.Name = "MenuAbout";
-            this.MenuAbout.Size = new System.Drawing.Size(187, 26);
+            this.MenuAbout.Size = new System.Drawing.Size(224, 26);
             this.MenuAbout.Text = "О программе";
             this.MenuAbout.Click += new System.EventHandler(this.MenuAbout_Click);
             // 
@@ -285,6 +291,27 @@
             this.LblAvailableSize.TabIndex = 21;
             this.LblAvailableSize.Text = "Доступный объем: -";
             // 
+            // ExtrToolStripMenuItem
+            // 
+            this.ExtrToolStripMenuItem.Name = "ExtrToolStripMenuItem";
+            this.ExtrToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.ExtrToolStripMenuItem.Text = "Извлечь";
+            this.ExtrToolStripMenuItem.Click += new System.EventHandler(this.BtnExtract_Click);
+            // 
+            // InsToolStripMenuItem
+            // 
+            this.InsToolStripMenuItem.Name = "InsToolStripMenuItem";
+            this.InsToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.InsToolStripMenuItem.Text = "Встроить";
+            this.InsToolStripMenuItem.Click += new System.EventHandler(this.BtnInsert_Click);
+            // 
+            // InfoToolStripMenuItem1
+            // 
+            this.InfoToolStripMenuItem1.Name = "InfoToolStripMenuItem1";
+            this.InfoToolStripMenuItem1.Size = new System.Drawing.Size(224, 26);
+            this.InfoToolStripMenuItem1.Text = "Справка";
+            this.InfoToolStripMenuItem1.Click += new System.EventHandler(this.InfoToolStripMenuItem1_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
@@ -346,6 +373,9 @@
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label LblAvailableSize;
+        private System.Windows.Forms.ToolStripMenuItem InsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem ExtrToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem InfoToolStripMenuItem1;
     }
 }
 

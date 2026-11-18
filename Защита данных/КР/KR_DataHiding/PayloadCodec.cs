@@ -1,5 +1,5 @@
 ﻿using System;
-using System.IO;
+using System.Linq;
 using System.Text;
 
 namespace KR_DataHiding {
@@ -10,99 +10,124 @@ namespace KR_DataHiding {
     }
 
     // Структура скрываемого блока:
-    //   GOOD (4) | padBits (1) | flag (1) |
-    //   для сообщения: размер (8) | сообщение;
-    //   для файла: размер имени (2) | имя | размер файла (8) | содержимое.
-    // При наличии пароля весь блок целиком дополняется нулями до кратности
-    // 64 битам и шифруется 'Магмой'.
+    //   GOOD (4) | flag (1) | padBits (1) |
+    //   для сообщения: размер (4) | сообщение;
+    //   для файла: размер имени (4) | размер файла (4) | имя | содержимое.
+    // При наличии пароля весь блок шифруется 'Магмой'.
     public class PayloadCodec {
-        private const uint SignatureValue = 0x444F4F47;  // "GOOD" в little-endian
+        private static readonly byte[] signature = { 0x44, 0x4F, 0x4F, 0x47 };
 
         public static byte[] Build(byte[] content, string fileName, string password) {
-            using (MemoryStream stream = new MemoryStream()) {
-                byte[] signature = BitConverter.GetBytes(SignatureValue);
-                stream.Write(signature, 0, signature.Length);
-                stream.WriteByte(0); // padBits, заполняется ниже
-                stream.WriteByte(fileName == null ? (byte)0 : (byte)1);
+            byte[] result;
+            byte padBits;
 
-                byte[] contentSize = BitConverter.GetBytes((ulong)content.Length);
+            if (string.IsNullOrEmpty(fileName)) {
+                // Скрываем сообщение
+                int size = signature.Length + 1 + 1 + 4 + content.Length;
+                padBits = (byte)((8 - (size % 8)) % 8);
+                size += padBits;
 
-                if (fileName == null) {
-                    stream.Write(contentSize, 0, contentSize.Length);
-                } else {
-                    byte[] name = Encoding.UTF8.GetBytes(fileName);
-                    byte[] nameSize = BitConverter.GetBytes((ushort)name.Length);
+                result = new byte[size];
 
-                    stream.Write(nameSize, 0, nameSize.Length);
-                    stream.Write(name, 0, name.Length);
-                    stream.Write(contentSize, 0, contentSize.Length);
-                }
+                int cur_pos = signature.Length;
+                Array.Copy(signature, 0, result, 0, signature.Length);
+                result[cur_pos++] = 0x00;
+                result[cur_pos++] = padBits;
+                Array.Copy(BitConverter.GetBytes(content.Length), 0, result, cur_pos, 4);
+                cur_pos += 4;
+                Array.Copy(content, 0, result, cur_pos, content.Length);
+            } else {
+                // Скрываем файл
+                byte[] name = Encoding.UTF8.GetBytes(fileName);
 
-                stream.Write(content, 0, content.Length);
+                int size = signature.Length + 1 + 1 + 4 + name.Length + 4 + content.Length;
+                padBits = (byte)((8 - (size % 8)) % 8);
+                size += padBits;
 
-                byte[] block = stream.ToArray();
-                if (string.IsNullOrEmpty(password)) {
-                    return block;
-                }
+                result = new byte[size];
 
-                int padBytes = (8 - block.Length % 8) % 8;
-                block[4] = (byte)(padBytes * 8);
-
-                byte[] padded = new byte[block.Length + padBytes];
-                Buffer.BlockCopy(block, 0, padded, 0, block.Length);
-
-                return new Magma(password).Encrypt(padded);
+                int cur_pos = signature.Length;
+                Array.Copy(signature, 0, result, 0, signature.Length);
+                result[cur_pos++] = 0xFF;
+                result[cur_pos++] = padBits;
+                Array.Copy(BitConverter.GetBytes(name.Length), 0, result, cur_pos, 4);
+                cur_pos += 4;
+                Array.Copy(BitConverter.GetBytes(content.Length), 0, result, cur_pos, 4);
+                cur_pos += 4;
+                Array.Copy(name, 0, result, cur_pos, name.Length);
+                cur_pos += name.Length;
+                Array.Copy(content, 0, result, cur_pos, content.Length);
             }
+
+            if (string.IsNullOrEmpty(password))
+                return result;
+            return new Magma(password).Encrypt(result);
         }
 
         public static ExtractedPayload Extract(WavFile wav, string password) {
-            bool encrypted = !string.IsNullOrEmpty(password);
-            Magma magma = encrypted ? new Magma(password) : null;
+            bool isCrypto = !string.IsNullOrEmpty(password);
+            Magma magma = isCrypto ? new Magma(password) : null;
 
-            // В начале блока: GOOD (4), padBits (1), flag (1) и размер данных.
-            byte[] block = ReadBytes(wav, magma, 14);
+            bool isFile;
+            byte padBits;
+            int contentSize;
+            int nameSize;
 
-            uint signature = BitConverter.ToUInt32(block, 0);
-            if (signature != SignatureValue) {
-                throw new Exception(
-                    encrypted
-                    ? "Неверная парольная фраза или скрытая информация не найдена."
-                    : "Скрытая информация не найдена."
-                );
+            byte[] data;
+            byte[] sign = new byte[signature.Length];
+
+            if (isCrypto) {
+                int size = signature.Length + 10;
+                size += (8 - size % 8) % 8;
+                data = magma.Decrypt(wav.Extract(size));
+                Array.Copy(data, sign, signature.Length);
+            } else {
+                int size = signature.Length + 10;
+                data = wav.Extract(size);
+                Array.Copy(data, sign, signature.Length);
             }
 
-            bool isFile = block[5] == 1;
-            int nameLength = isFile ? BitConverter.ToUInt16(block, 6) : 0;
-            int sizeOffset = isFile ? 8 + nameLength : 6;
-            int contentOffset = sizeOffset + 8;
-
-            if (contentOffset > block.Length) {
-                block = ReadBytes(wav, magma, contentOffset);
+            if (!signature.SequenceEqual(sign)) {
+                throw new Exception("Неверная парольная фраза или скрытая информация не найдена.");
             }
 
-            string fileName = isFile ? Encoding.UTF8.GetString(block, 8, nameLength) : null;
-            int contentLength = (int)BitConverter.ToUInt64(block, sizeOffset);
-            int totalLength = contentOffset + contentLength;
-
-            if (totalLength > block.Length) {
-                block = ReadBytes(wav, magma, totalLength);
+            if (data[signature.Length] == 0x00) {
+                isFile = false;
+                padBits = data[signature.Length + 1];
+                nameSize = 0;
+                contentSize = BitConverter.ToInt32(data, signature.Length + 2);
+            } else if (data[signature.Length] == 0xFF) {
+                isFile = true;
+                padBits = data[signature.Length + 1];
+                nameSize = BitConverter.ToInt32(data, signature.Length + 2);
+                contentSize = BitConverter.ToInt32(data, signature.Length + 6);
+            } else {
+                throw new Exception("Данные повреждены!");
             }
 
-            byte[] content = new byte[contentLength];
-            Buffer.BlockCopy(block, contentOffset, content, 0, contentLength);
+            int metaSize = isFile ? 10 : 6;
+            if ((signature.Length + metaSize + padBits + nameSize + contentSize) % 8 != 0) {
+                throw new Exception("Данные повреждены!");
+            }
+
+            data = wav.Extract(signature.Length + metaSize + padBits + nameSize + contentSize);
+            if (isCrypto) {
+                data = magma.Decrypt(data);
+            }
+
+            int offset = signature.Length + metaSize;
+            string fileName = null;
+            byte[] content = new byte[contentSize];
+            if (isFile) {
+                fileName = Encoding.UTF8.GetString(data, offset, nameSize);
+                offset += nameSize;
+            }
+            Array.Copy(data, offset, content, 0, contentSize);
 
             return new ExtractedPayload {
                 FileName = fileName,
                 Content = content
             };
-        }
-
-        // Читает блок с начала секции данных; при наличии пароля расшифровывает его.
-        private static byte[] ReadBytes(WavFile wav, Magma magma, int length) {
-            if (magma == null) {
-                return wav.Extract(length);
-            }
-            return magma.Decrypt(wav.Extract((length + 7) / 8 * 8));
         }
     }
 }

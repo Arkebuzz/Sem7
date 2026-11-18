@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Windows.Forms;
 
@@ -158,6 +159,28 @@ namespace KR_DataHiding {
 
         private void ShowError(string message) {
             MessageBox.Show(message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private void InfoToolStripMenuItem1_Click(object sender, EventArgs e) {
+            MessageBox.Show(
+                "Для ВСТРАИВАНИЯ информации:\n" + 
+                "   1. Выберите файл-контейнер, куда будет встроено сообщение.\n" +
+                "   2. Опционально, введите дважды пароль шифрования.\n" + 
+                "       При отсутствии пароля информация будет встроена в открытом виде!\n" +
+                "   3.1 Для встраивания файла переключитесь на вкладку 'Файл' и \n" +
+                "         выберите файл.\n" +
+                "   3.2 Для встраивания текста переключитесь на вкладку 'Сообщение' и \n" + 
+                "         введите текст.\n" +
+                "   4. Нажмите кнопку 'Встроить'.\n" +
+                "   5. Сохраните созданный файл.\n\n" +  
+                "Для ИЗВЛЕЧЕНИЯ информации:\n" +
+                "   1. Выберите файл-контейнер.\n" +
+                "   2. Введите пароль (подтверждение не требуется).\n" +
+                "   3. Нажмите 'Извлечь', тип информации определяется автоматически.\n" +
+                "   4. Сохраните созданный файл.", 
+                "Информация", 
+                MessageBoxButtons.OK
+            );
         }
     }
 }
