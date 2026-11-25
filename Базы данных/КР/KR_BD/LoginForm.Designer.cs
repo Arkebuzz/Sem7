@@ -1,4 +1,4 @@
-namespace KR_BD {
+﻿namespace KR_BD {
     partial class LoginForm {
         /// <summary>
         /// Обязательная переменная конструктора.
