@@ -93,6 +93,7 @@
             this.btnReportBlocked = new System.Windows.Forms.Button();
             this.btnReportRepair = new System.Windows.Forms.Button();
             this.btnReportExpired = new System.Windows.Forms.Button();
+            this.btnReportOverdue = new System.Windows.Forms.Button();
             this.tabs.SuspendLayout();
             this.tabPageClient.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridClient)).BeginInit();
@@ -171,6 +172,7 @@
             this.gridClient.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridClient.Size = new System.Drawing.Size(1086, 581);
             this.gridClient.TabIndex = 1;
+            this.gridClient.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowClient
             // 
@@ -256,6 +258,7 @@
             this.gridRent.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridRent.Size = new System.Drawing.Size(1086, 581);
             this.gridRent.TabIndex = 1;
+            this.gridRent.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowRent
             // 
@@ -341,6 +344,7 @@
             this.gridVehicle.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridVehicle.Size = new System.Drawing.Size(1086, 581);
             this.gridVehicle.TabIndex = 1;
+            this.gridVehicle.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowVehicle
             // 
@@ -426,6 +430,7 @@
             this.gridVehicleType.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridVehicleType.Size = new System.Drawing.Size(1086, 581);
             this.gridVehicleType.TabIndex = 1;
+            this.gridVehicleType.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowVehicleType
             // 
@@ -511,6 +516,7 @@
             this.gridParking.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridParking.Size = new System.Drawing.Size(1086, 581);
             this.gridParking.TabIndex = 1;
+            this.gridParking.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowParking
             // 
@@ -596,6 +602,7 @@
             this.gridEmployee.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridEmployee.Size = new System.Drawing.Size(1086, 581);
             this.gridEmployee.TabIndex = 1;
+            this.gridEmployee.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowEmployee
             // 
@@ -681,6 +688,7 @@
             this.gridRepairCompany.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridRepairCompany.Size = new System.Drawing.Size(1086, 581);
             this.gridRepairCompany.TabIndex = 1;
+            this.gridRepairCompany.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowRepairCompany
             // 
@@ -766,6 +774,7 @@
             this.gridContract.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridContract.Size = new System.Drawing.Size(1086, 581);
             this.gridContract.TabIndex = 1;
+            this.gridContract.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowContract
             // 
@@ -851,6 +860,7 @@
             this.gridRepairRequest.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridRepairRequest.Size = new System.Drawing.Size(1086, 581);
             this.gridRepairRequest.TabIndex = 1;
+            this.gridRepairRequest.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowRepairRequest
             // 
@@ -937,6 +947,7 @@
             this.gridReports.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridReports.Size = new System.Drawing.Size(1086, 581);
             this.gridReports.TabIndex = 1;
+            this.gridReports.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
             // 
             // flowReports
             // 
@@ -944,6 +955,7 @@
             this.flowReports.Controls.Add(this.btnReportBlocked);
             this.flowReports.Controls.Add(this.btnReportRepair);
             this.flowReports.Controls.Add(this.btnReportExpired);
+            this.flowReports.Controls.Add(this.btnReportOverdue);
             this.flowReports.Dock = System.Windows.Forms.DockStyle.Top;
             this.flowReports.Location = new System.Drawing.Point(3, 3);
             this.flowReports.Name = "flowReports";
@@ -984,6 +996,17 @@
             this.btnReportExpired.Text = "Договоры с истёкшим сроком";
             this.btnReportExpired.UseVisualStyleBackColor = true;
             this.btnReportExpired.Click += new System.EventHandler(this.BtnReportExpired_Click);
+            // 
+            // btnReportOverdue
+            // 
+            this.btnReportOverdue.AutoSize = true;
+            this.btnReportOverdue.Location = new System.Drawing.Point(514, 6);
+            this.btnReportOverdue.Name = "btnReportOverdue";
+            this.btnReportOverdue.Size = new System.Drawing.Size(145, 23);
+            this.btnReportOverdue.TabIndex = 3;
+            this.btnReportOverdue.Text = "Просроченная аренда";
+            this.btnReportOverdue.UseVisualStyleBackColor = true;
+            this.btnReportOverdue.Click += new System.EventHandler(this.BtnReportOverdue_Click);
             // 
             // Form1
             // 
@@ -1121,5 +1144,6 @@
         private System.Windows.Forms.Button btnReportBlocked;
         private System.Windows.Forms.Button btnReportRepair;
         private System.Windows.Forms.Button btnReportExpired;
+        private System.Windows.Forms.Button btnReportOverdue;
     }
 }

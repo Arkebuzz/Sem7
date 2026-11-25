@@ -13,6 +13,7 @@ namespace KR_BD {
             public string Key;
             public string Select;
             public string[] Headers;
+            public string[] ReadOnly;
             public DataGridView Grid;
             public DataTable Data;
             public bool Loaded;
@@ -37,13 +38,18 @@ namespace KR_BD {
             );
 
             AddTable(gridRent, "rent", "rt_id",
-                "SELECT rt_id, vh_id, cl_id, date, price FROM rent ORDER BY rt_id",
-                new[] { "ИД", "СИМ", "Клиент", "Дата", "Цена" }
+                "SELECT r.rt_id, r.vh_id, v.number AS vehicle_number, r.cl_id, c.name AS client_name, r.date, r.price " +
+                "FROM rent r JOIN vehicle v ON v.vh_id = r.vh_id JOIN client c ON c.cl_id = r.cl_id ORDER BY r.rt_id",
+                new[] { "ИД", "СИМ ИД", "СИМ", "Клиент ИД", "Клиент", "Дата", "Цена" },
+                new[] { "vehicle_number", "client_name" }
             );
 
             AddTable(gridVehicle, "vehicle", "vh_id",
-                "SELECT vh_id, number, status, mileage, type, current_place FROM vehicle ORDER BY vh_id",
-                new[] { "ИД", "Номер", "Статус", "Пробег", "Тип", "Текущая площадка" }
+                "SELECT v.vh_id, v.number, v.status, v.mileage, v.type, t.name AS type_name, v.current_place, p.name AS place_name " +
+                "FROM vehicle v JOIN type_of_vehicles t ON t.tv_id = v.type " +
+                "LEFT JOIN parking_space p ON p.ps_id = v.current_place ORDER BY v.vh_id",
+                new[] { "ИД", "Номер", "Статус", "Пробег", "Тип ИД", "Тип", "Площадка ИД", "Площадка" },
+                new[] { "type_name", "place_name" }
             );
 
             AddTable(gridVehicleType, "type_of_vehicles", "tv_id",
@@ -52,8 +58,10 @@ namespace KR_BD {
             );
 
             AddTable(gridParking, "parking_space", "ps_id",
-                "SELECT ps_id, name, number_spaces, em_id FROM parking_space ORDER BY ps_id",
-                new[] { "ИД", "Название", "Число мест", "Сотрудник" }
+                "SELECT p.ps_id, p.name, p.number_spaces, p.em_id, e.name AS employee_name " +
+                "FROM parking_space p JOIN employee e ON e.em_id = p.em_id ORDER BY p.ps_id",
+                new[] { "ИД", "Название", "Число мест", "Сотрудник ИД", "Сотрудник" },
+                new[] { "employee_name" }
             );
 
             AddTable(gridEmployee, "employee", "em_id",
@@ -67,24 +75,32 @@ namespace KR_BD {
             );
 
             AddTable(gridContract, "contract", "ct_id",
-                "SELECT ct_id, rp_id, start_date, finish_date FROM contract ORDER BY ct_id",
-                new[] { "ИД", "Ремонтная компания", "Дата начала", "Дата окончания" }
+                "SELECT c.ct_id, c.rp_id, rp.name AS company_name, c.start_date, c.finish_date " +
+                "FROM contract c JOIN repair_company rp ON rp.rp_id = c.rp_id ORDER BY c.ct_id",
+                new[] { "ИД", "Ремонтная компания ИД", "Ремонтная компания", "Дата начала", "Дата окончания" },
+                new[] { "company_name" }
             );
 
             AddTable(gridRepairRequest, "repair_request", "rr_id",
-                "SELECT rr_id, details, price, request_date, status, vh_id, ct_id FROM repair_request ORDER BY rr_id",
-                new[] { "ИД", "Описание поломки", "Цена ремонта", "Дата запроса", "Статус", "СИМ", "Договор" }
+                "SELECT rr.rr_id, rr.details, rr.price, rr.request_date, rr.status, " +
+                "rr.vh_id, v.number AS vehicle_number, rr.ct_id, rp.name AS company_name " +
+                "FROM repair_request rr JOIN vehicle v ON v.vh_id = rr.vh_id " +
+                "JOIN contract c ON c.ct_id = rr.ct_id JOIN repair_company rp ON rp.rp_id = c.rp_id " +
+                "ORDER BY rr.rr_id",
+                new[] { "ИД", "Описание поломки", "Цена ремонта", "Дата запроса", "Статус", "СИМ ИД", "СИМ", "Договор ИД", "Договор" },
+                new[] { "vehicle_number", "company_name" }
             );
 
             LoadTable(tables[0]);
         }
 
-        private void AddTable(DataGridView grid, string table, string key, string select, string[] headers) {
+        private void AddTable(DataGridView grid, string table, string key, string select, string[] headers, string[] readOnly = null) {
             tables.Add(new TableTab {
                 Table = table,
                 Key = key,
                 Select = select,
                 Headers = headers,
+                ReadOnly = readOnly ?? new string[0],
                 Grid = grid,
                 Title = ((TabPage)grid.Parent).Text
             });
@@ -153,6 +169,9 @@ namespace KR_BD {
 
                 StyleGrid(table.Grid, table.Headers);
                 table.Grid.Columns[table.Key].ReadOnly = true;
+                foreach (var name in table.ReadOnly) {
+                    table.Grid.Columns[name].ReadOnly = true;
+                }
             } catch (Exception ex) {
                 MessageBox.Show(
                     "Не удалось загрузить таблицу «" + table.Title + "»:\r\n" + ex.Message,
@@ -169,6 +188,16 @@ namespace KR_BD {
                 if (column.ValueType == typeof(DateTime)) {
                     column.DefaultCellStyle.Format = "dd.MM.yyyy";
                 }
+            }
+        }
+
+        private void Grid_DataError(object sender, DataGridViewDataErrorEventArgs e) {
+            e.ThrowException = false;
+            if (e.Context == (DataGridViewDataErrorContexts.Parsing | DataGridViewDataErrorContexts.Commit)) {
+                MessageBox.Show(
+                    "Введено некорректное значение.",
+                    "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning
+                );
             }
         }
 
@@ -213,7 +242,7 @@ namespace KR_BD {
             }
 
             var columns = table.Data.Columns.Cast<DataColumn>()
-                .Where(c => c.ColumnName != table.Key)
+                .Where(c => c.ColumnName != table.Key && !table.ReadOnly.Contains(c.ColumnName))
                 .ToList();
 
             try {
@@ -309,14 +338,21 @@ namespace KR_BD {
         private void BtnReportRepair_Click(object sender, EventArgs e) {
             ShowReport(
                 "SELECT * FROM get_vehicles_for_repair()",
-                new[] { "ИД СИМ", "Номер СИМ", "Тип СИМ", "Описание поломки", "Стоимость ремонта", "Статус заявки" }
+                new[] { "СИМ ИД", "СИМ", "Тип", "Описание поломки", "Стоимость ремонта", "Статус заявки" }
             );
         }
 
         private void BtnReportExpired_Click(object sender, EventArgs e) {
             ShowReport(
                 "SELECT * FROM get_expired_contracts()",
-                new[] { "ИД договора", "Ремонтная компания", "Дата начала", "Дата окончания" }
+                new[] { "Договор ИД", "Ремонтная компания", "Дата начала", "Дата окончания" }
+            );
+        }
+
+        private void BtnReportOverdue_Click(object sender, EventArgs e) {
+            ShowReport(
+                "SELECT * FROM get_overdue_rents()",
+                new[] { "ИД аренды", "СИМ", "СИМ ИД", "Клиент", "Клиент ИД", "Дата аренды", "Просрочка" }
             );
         }
 

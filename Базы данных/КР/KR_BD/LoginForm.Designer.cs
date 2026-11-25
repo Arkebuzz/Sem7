@@ -90,7 +90,7 @@ namespace KR_BD {
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(92, 48);
             this.label1.TabIndex = 5;
-            this.label1.Text = "localhost:5432\r\npostgres\r\npostgres";
+            this.label1.Text = "localhost:5432\r\nrent_sim\r\npostgres";
             // 
             // LoginForm
             // 
