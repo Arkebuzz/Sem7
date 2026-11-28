@@ -34,38 +34,38 @@
             // infoLabel
             // 
             this.infoLabel.AutoSize = true;
-            this.infoLabel.Location = new System.Drawing.Point(16, 20);
+            this.infoLabel.Location = new System.Drawing.Point(20, 24);
             this.infoLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.infoLabel.Name = "infoLabel";
-            this.infoLabel.Size = new System.Drawing.Size(105, 48);
+            this.infoLabel.Size = new System.Drawing.Size(136, 60);
             this.infoLabel.TabIndex = 0;
-            this.infoLabel.Text = "Сервер:\r\nБаза данных:\r\nПользователь:";
+            this.infoLabel.Text = "Сервер:\nБаза данных:\nПользователь:";
             // 
             // passwordLabel
             // 
             this.passwordLabel.AutoSize = true;
-            this.passwordLabel.Location = new System.Drawing.Point(16, 102);
+            this.passwordLabel.Location = new System.Drawing.Point(20, 128);
             this.passwordLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.passwordLabel.Name = "passwordLabel";
-            this.passwordLabel.Size = new System.Drawing.Size(59, 16);
+            this.passwordLabel.Size = new System.Drawing.Size(77, 20);
             this.passwordLabel.TabIndex = 1;
             this.passwordLabel.Text = "Пароль:";
             // 
             // passwordBox
             // 
-            this.passwordBox.Location = new System.Drawing.Point(96, 98);
+            this.passwordBox.Location = new System.Drawing.Point(120, 122);
             this.passwordBox.Margin = new System.Windows.Forms.Padding(4);
             this.passwordBox.Name = "passwordBox";
-            this.passwordBox.Size = new System.Drawing.Size(265, 22);
+            this.passwordBox.Size = new System.Drawing.Size(331, 26);
             this.passwordBox.TabIndex = 2;
             this.passwordBox.UseSystemPasswordChar = true;
             // 
             // okButton
             // 
-            this.okButton.Location = new System.Drawing.Point(19, 141);
+            this.okButton.Location = new System.Drawing.Point(23, 177);
             this.okButton.Margin = new System.Windows.Forms.Padding(4);
             this.okButton.Name = "okButton";
-            this.okButton.Size = new System.Drawing.Size(107, 31);
+            this.okButton.Size = new System.Drawing.Size(133, 39);
             this.okButton.TabIndex = 3;
             this.okButton.Text = "Войти";
             this.okButton.UseVisualStyleBackColor = true;
@@ -74,10 +74,10 @@
             // cancelButton
             // 
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.cancelButton.Location = new System.Drawing.Point(254, 141);
+            this.cancelButton.Location = new System.Drawing.Point(318, 177);
             this.cancelButton.Margin = new System.Windows.Forms.Padding(4);
             this.cancelButton.Name = "cancelButton";
-            this.cancelButton.Size = new System.Drawing.Size(107, 31);
+            this.cancelButton.Size = new System.Drawing.Size(133, 39);
             this.cancelButton.TabIndex = 4;
             this.cancelButton.Text = "Отмена";
             this.cancelButton.UseVisualStyleBackColor = true;
@@ -85,26 +85,27 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(125, 20);
+            this.label1.Location = new System.Drawing.Point(157, 24);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(92, 48);
+            this.label1.Size = new System.Drawing.Size(117, 60);
             this.label1.TabIndex = 5;
-            this.label1.Text = "localhost:5432\r\nrent_sim\r\npostgres";
+            this.label1.Text = "localhost:5432\nrent_sim\npostgres";
             // 
             // LoginForm
             // 
             this.AcceptButton = this.okButton;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.cancelButton;
-            this.ClientSize = new System.Drawing.Size(380, 185);
+            this.ClientSize = new System.Drawing.Size(476, 231);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.infoLabel);
             this.Controls.Add(this.passwordLabel);
             this.Controls.Add(this.passwordBox);
             this.Controls.Add(this.okButton);
             this.Controls.Add(this.cancelButton);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;

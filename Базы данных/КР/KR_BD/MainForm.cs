@@ -174,7 +174,7 @@ namespace KR_BD {
                 }
             } catch (Exception ex) {
                 MessageBox.Show(
-                    "Не удалось загрузить таблицу «" + table.Title + "»:\r\n" + ex.Message,
+                    "Не удалось загрузить таблицу «" + table.Title + "»:\n" + ex.Message,
                     "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error
                 );
             }
@@ -267,7 +267,7 @@ namespace KR_BD {
                 }
             } catch (Exception ex) {
                 MessageBox.Show(
-                    "Не удалось сохранить изменения:\r\n" + ex.Message,
+                    "Не удалось сохранить изменения:\n" + ex.Message,
                     "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error
                 );
                 return;
@@ -368,7 +368,7 @@ namespace KR_BD {
                 StyleGrid(gridReports, headers);
             } catch (Exception ex) {
                 MessageBox.Show(
-                    "Не удалось сформировать отчёт:\r\n" + ex.Message,
+                    "Не удалось сформировать отчёт:\n" + ex.Message,
                     "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error
                 );
             }
