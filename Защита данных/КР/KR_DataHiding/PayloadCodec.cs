@@ -10,12 +10,12 @@ namespace KR_DataHiding {
     }
 
     // Структура скрываемого блока:
-    //   GOOD (4) | flag (1) | padBits (1) |
+    //   HIDDEN (6) | flag (1) | padBits (1) |
     //   для сообщения: размер (4) | сообщение;
     //   для файла: размер имени (4) | размер файла (4) | имя | содержимое.
     // При наличии пароля весь блок шифруется 'Магмой'.
     public class PayloadCodec {
-        private static readonly byte[] signature = { 0x44, 0x4F, 0x4F, 0x47 };
+        private static readonly byte[] signature = { 0x47, 0x48, 0x49, 0x44, 0x45, 0x4E };  // HIDDEN
 
         public static byte[] Build(byte[] content, string fileName, string password) {
             byte[] result;

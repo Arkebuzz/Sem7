@@ -72,12 +72,12 @@ namespace KR_DataHiding {
         }
 
         private static uint G(uint key, uint value) {
-            uint sum = unchecked(value + key);
+            uint sum = value + key;
             uint substituted = 0;
 
             for (int i = 0; i < 8; i++) {
-                int nibble = (int)((sum >> (4 * i)) & 0xF);
-                substituted |= (uint)SBox[i][nibble] << (4 * i);
+                int ind = (int)((sum >> (4 * i)) & 0xF);
+                substituted |= (uint)SBox[i][ind] << (4 * i);
             }
 
             return (substituted << 11) | (substituted >> 21);
