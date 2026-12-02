@@ -39,7 +39,7 @@
             this.LblPass.Location = new System.Drawing.Point(15, 55);
             this.LblPass.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LblPass.Name = "LblPass";
-            this.LblPass.Size = new System.Drawing.Size(167, 20);
+            this.LblPass.Size = new System.Drawing.Size(172, 24);
             this.LblPass.TabIndex = 5;
             this.LblPass.Text = "Парольная фраза:";
             // 
@@ -49,8 +49,9 @@
             this.InpPass.Margin = new System.Windows.Forms.Padding(4);
             this.InpPass.Name = "InpPass";
             this.InpPass.PasswordChar = '*';
-            this.InpPass.Size = new System.Drawing.Size(187, 26);
+            this.InpPass.Size = new System.Drawing.Size(187, 29);
             this.InpPass.TabIndex = 10;
+            this.InpPass.UseSystemPasswordChar = true;
             // 
             // LblPassRepeat
             // 
@@ -58,7 +59,7 @@
             this.LblPassRepeat.Location = new System.Drawing.Point(15, 91);
             this.LblPassRepeat.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LblPassRepeat.Name = "LblPassRepeat";
-            this.LblPassRepeat.Size = new System.Drawing.Size(165, 20);
+            this.LblPassRepeat.Size = new System.Drawing.Size(173, 24);
             this.LblPassRepeat.TabIndex = 11;
             this.LblPassRepeat.Text = "Повторите фразу:";
             this.LblPassRepeat.Visible = false;
@@ -69,8 +70,9 @@
             this.InpPassRepeat.Margin = new System.Windows.Forms.Padding(4);
             this.InpPassRepeat.Name = "InpPassRepeat";
             this.InpPassRepeat.PasswordChar = '*';
-            this.InpPassRepeat.Size = new System.Drawing.Size(187, 26);
+            this.InpPassRepeat.Size = new System.Drawing.Size(187, 29);
             this.InpPassRepeat.TabIndex = 12;
+            this.InpPassRepeat.UseSystemPasswordChar = true;
             this.InpPassRepeat.Visible = false;
             // 
             // BtnOk
@@ -100,8 +102,7 @@
             this.InpRegistry.Location = new System.Drawing.Point(202, 13);
             this.InpRegistry.Margin = new System.Windows.Forms.Padding(4);
             this.InpRegistry.Name = "InpRegistry";
-            this.InpRegistry.PasswordChar = '*';
-            this.InpRegistry.Size = new System.Drawing.Size(187, 26);
+            this.InpRegistry.Size = new System.Drawing.Size(187, 29);
             this.InpRegistry.TabIndex = 16;
             // 
             // label1
@@ -110,13 +111,13 @@
             this.label1.Location = new System.Drawing.Point(15, 16);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(150, 20);
+            this.label1.Size = new System.Drawing.Size(159, 24);
             this.label1.TabIndex = 15;
             this.label1.Text = "Раздел реестра:";
             // 
             // UnlockForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(413, 170);
             this.Controls.Add(this.InpRegistry);
